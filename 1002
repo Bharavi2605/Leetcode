@@ -1,0 +1,10 @@
+class Solution:
+  def commonChars(self, words: list[str]) -> list[str]:
+    d=Counter(words[0])
+    for word in words[1:]:
+        d&=Counter(word)
+    res=[]
+    for c,f in d.items():
+        for i in range(1,f+1):
+            res.append(c)
+    return res
